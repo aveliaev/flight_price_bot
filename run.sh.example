@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Шаблон запуска бота. Сам этот файл токенов не содержит и лежит в репозитории;
+# рабочая копия run.sh добавлена в .gitignore, чтобы ключи не уехали на GitHub.
+#
+# 1. Сделайте копию:      cp run.sh.example run.sh
+# 2. Впишите в run.sh свои токены в строки export ниже.
+# 3. Один раз разрешите запуск:  chmod +x run.sh
+# 4. Запускайте:          ./run.sh
+
+export TELEGRAM_BOT_TOKEN="сюда_токен_от_BotFather"
+export TRAVELPAYOUTS_TOKEN="сюда_токен_от_travelpayouts"
+
+# необязательно: как часто проверять цены, в секундах (по умолчанию 1800 = 30 мин)
+export CHECK_INTERVAL="1800"
+
+cd "$(dirname "$0")" || exit 1
+exec ./venv/bin/python bot.py
